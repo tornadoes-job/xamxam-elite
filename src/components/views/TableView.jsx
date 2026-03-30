@@ -703,19 +703,19 @@ export function TableView({ data, allFormations, theme }) {
         </div>
       </div>
 
-      {/* Table - Responsive with horizontal scroll on mobile */}
-      <div 
-        className="table-container"
-        style={{ 
+      {/* Table - Desktop view */}
+      <div
+        className="table-container desktop-only"
+        style={{
           overflowX: "auto",
           WebkitOverflowScrolling: "touch",
           paddingBottom: "8px",
         }}
       >
-        <table 
+        <table
           className="responsive-table"
-          style={{ 
-            width: "100%", 
+          style={{
+            width: "100%",
             borderCollapse: "collapse",
             minWidth: 1100,
           }}
@@ -942,50 +942,324 @@ export function TableView({ data, allFormations, theme }) {
             })}
           </tbody>
         </table>
+      </div>
 
-        {filteredData.length === 0 && (
+      {/* Mobile Card View */}
+      <div className="mobile-cards-container desktop-only-hide" style={{ display: "none" }}>
+        {paginatedData.map((r, i) => {
+          const avatarColor = chartColors[i % chartColors.length];
+          const isOnline = r._mode === "En ligne";
+          const globalIndex = startIndex + i;
+
+          return (
+            <div
+              key={i}
+              style={{
+                background: theme.bgCard,
+                border: `1px solid ${theme.border}`,
+                borderRadius: 12,
+                padding: 16,
+                marginBottom: 12,
+                boxShadow: theme.shadow,
+              }}
+            >
+              {/* Header with ID and avatar */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: "50%",
+                    background: avatarColor,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: "#fff",
+                    flexShrink: 0,
+                  }}
+                >
+                  {(r[SHEET_KEYS.nom] || "?")[0]}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      fontSize: 15,
+                      fontWeight: 700,
+                      color: theme.text,
+                      marginBottom: 2,
+                    }}
+                  >
+                    {r[SHEET_KEYS.nom]}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 11,
+                      color: theme.textMuted,
+                      fontWeight: 500,
+                    }}
+                  >
+                    Né(e) le {r[SHEET_KEYS.naissance]}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    padding: "4px 10px",
+                    borderRadius: 8,
+                    background: theme.bgHover,
+                    border: `1px solid ${theme.border}`,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: theme.textMuted,
+                  }}
+                >
+                  #{String(globalIndex + 1).padStart(3, "0")}
+                </div>
+              </div>
+
+              {/* Info sections */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                {/* Contact */}
+                <div
+                  style={{
+                    padding: 12,
+                    borderRadius: 10,
+                    background: theme.bg,
+                    border: `1px solid ${theme.border}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 700,
+                      color: theme.textMuted,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      marginBottom: 8,
+                    }}
+                  >
+                    Contact
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      fontSize: 12,
+                      color: theme.textSub,
+                      fontWeight: 500,
+                      marginBottom: 6,
+                    }}
+                  >
+                    <Mail size={14} color={theme.primary} strokeWidth={2.5} />
+                    <span style={{ wordBreak: "break-all" }}>
+                      {r[SHEET_KEYS.emailAddr] || r[SHEET_KEYS.email]}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      fontSize: 12,
+                      color: theme.textMuted,
+                      fontWeight: 500,
+                    }}
+                  >
+                    <Phone size={14} color={theme.primary} strokeWidth={2.5} />
+                    {r[SHEET_KEYS.telephone]}
+                  </div>
+                </div>
+
+                {/* Details grid */}
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                  {/* Niveau */}
+                  <div
+                    style={{
+                      padding: 10,
+                      borderRadius: 8,
+                      background: `${theme.primary}10`,
+                      border: `1.5px solid ${theme.primary}`,
+                      textAlign: "center",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: 9,
+                        fontWeight: 700,
+                        color: theme.textMuted,
+                        textTransform: "uppercase",
+                        marginBottom: 4,
+                      }}
+                    >
+                      Niveau
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: theme.primary,
+                      }}
+                    >
+                      {r._niveau || r[SHEET_KEYS.niveau] || "N/A"}
+                    </div>
+                  </div>
+
+                  {/* Mode */}
+                  <div
+                    style={{
+                      padding: 10,
+                      borderRadius: 8,
+                      background: isOnline
+                        ? `${theme.success}18`
+                        : `${theme.warning}18`,
+                      border: `1.5px solid ${isOnline ? theme.success : theme.warning}`,
+                      textAlign: "center",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: 9,
+                        fontWeight: 700,
+                        color: theme.textMuted,
+                        textTransform: "uppercase",
+                        marginBottom: 4,
+                      }}
+                    >
+                      Mode
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 6,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: isOnline ? theme.success : theme.warning,
+                      }}
+                    >
+                      {isOnline ? (
+                        <Monitor size={12} strokeWidth={2.5} />
+                      ) : (
+                        <Building2 size={12} strokeWidth={2.5} />
+                      )}
+                      {r._mode}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Filière */}
+                <div
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: theme.bg,
+                    border: `1px solid ${theme.border}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 9,
+                      fontWeight: 700,
+                      color: theme.textMuted,
+                      textTransform: "uppercase",
+                      marginBottom: 4,
+                    }}
+                  >
+                    Filière
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: theme.text,
+                    }}
+                  >
+                    {r[SHEET_KEYS.filiere]}
+                  </div>
+                </div>
+
+                {/* Formation */}
+                <div
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: theme.bg,
+                    border: `1px solid ${theme.border}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 9,
+                      fontWeight: 700,
+                      color: theme.textMuted,
+                      textTransform: "uppercase",
+                      marginBottom: 4,
+                    }}
+                  >
+                    Formation
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: avatarColor,
+                    }}
+                  >
+                    {r._formation}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Empty state - shown in both desktop and mobile */}
+      {filteredData.length === 0 && (
+        <div
+          style={{
+            textAlign: "center",
+            padding: "80px 0",
+            color: theme.textMuted,
+          }}
+        >
           <div
             style={{
-              textAlign: "center",
-              padding: "80px 0",
+              width: 80,
+              height: 80,
+              borderRadius: "50%",
+              background: theme.bgHover,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 20px",
+            }}
+          >
+            <Search size={36} style={{ opacity: 0.4 }} />
+          </div>
+          <div
+            style={{
+              fontSize: 18,
+              fontWeight: 700,
+              color: theme.text,
+              marginBottom: 6,
+            }}
+          >
+            Aucun résultat trouvé
+          </div>
+          <div
+            style={{
+              fontSize: 14,
               color: theme.textMuted,
             }}
           >
-            <div
-              style={{
-                width: 80,
-                height: 80,
-                borderRadius: "50%",
-                background: theme.bgHover,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                margin: "0 auto 20px",
-              }}
-            >
-              <Search size={36} style={{ opacity: 0.4 }} />
-            </div>
-            <div
-              style={{
-                fontSize: 18,
-                fontWeight: 700,
-                color: theme.text,
-                marginBottom: 6,
-              }}
-            >
-              Aucun résultat trouvé
-            </div>
-            <div
-              style={{
-                fontSize: 14,
-                color: theme.textMuted,
-              }}
-            >
-              Essayez de modifier vos filtres de recherche
-            </div>
+            Essayez de modifier vos filtres de recherche
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Pagination Footer */}
       {filteredData.length > 0 && (
@@ -1294,102 +1568,74 @@ export function TableView({ data, allFormations, theme }) {
         </div>
       )}
 
-      {/* Responsive styles for table */}
+      {/* Responsive styles */}
       <style>{`
         .table-container {
           position: relative;
         }
-        
+
+        /* Desktop only - show table, hide cards */
+        .desktop-only {
+          display: block;
+        }
+        .desktop-only-hide {
+          display: none;
+        }
+
+        /* Mobile - hide table, show cards */
         @media (max-width: 768px) {
           .filters-bar {
             flex-direction: column;
             align-items: stretch;
           }
-          
+
           .search-container {
             width: 100% !important;
             flex: 1 1 100% !important;
           }
-          
+
           .filter-chips {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             flex-wrap: nowrap;
             padding-bottom: 8px;
           }
-          
+
           .filter-chips button {
             flex-shrink: 0;
             white-space: nowrap;
           }
-          
-          .table-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 0 -16px;
-            padding: 0 16px;
+
+          /* Hide desktop table */
+          .desktop-only {
+            display: none !important;
           }
-          
-          .table-container::before {
-            content: '';
-            position: sticky;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 8px;
-            background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
-            pointer-events: none;
-            z-index: 5;
+          /* Show mobile cards */
+          .desktop-only-hide {
+            display: block !important;
           }
-          
-          .table-container::after {
-            content: '→';
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(21, 128, 61, 0.9);
-            color: #fff;
-            padding: 10px 14px;
-            border-radius: 20px;
-            font-size: 20px;
-            font-weight: bold;
-            pointer-events: none;
-            animation: slideLeft 1.5s infinite;
-            z-index: 10;
-            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.4);
-          }
-          
-          @keyframes slideLeft {
-            0%, 100% { 
-              opacity: 0.7;
-              transform: translateY(-50%) translateX(0);
-            }
-            50% { 
-              opacity: 1;
-              transform: translateY(-50%) translateX(-5px);
-            }
+
+          .mobile-cards-container {
+            padding: 0 4px;
           }
         }
-        
+
         .responsive-table {
           font-size: 13px;
         }
-        
+
         @media (max-width: 480px) {
           .responsive-table {
             font-size: 11px;
           }
-          
+
           .responsive-table th,
           .responsive-table td {
             padding: 10px 14px !important;
           }
-          
-          .table-container::after {
-            right: 10px;
-            padding: 8px 12px;
-            font-size: 16px;
+
+          .mobile-cards-container {
+            padding: 0;
           }
         }
       `}</style>
