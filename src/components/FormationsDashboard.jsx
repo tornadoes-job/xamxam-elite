@@ -16,10 +16,11 @@ import { useFilteredData } from "../hooks/useFilteredData";
 export default function FormationsDashboard() {
   // États locaux
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Hooks personnalisés
   const { theme, darkMode, toggleTheme } = useTheme(true);
-  const { rows, loading, error } = useSheetData(false); // false = données réelles (Google Sheets)
+  const { rows, loading, error } = useSheetData(false);
   const {
     enriched,
     allFormations,
@@ -51,30 +52,58 @@ export default function FormationsDashboard() {
           background: theme.bg,
         }}
       >
+        {/* Overlay for mobile */}
+        {sidebarOpen && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0,0,0,0.5)",
+              zIndex: 95,
+              display: "none",
+            }}
+            className="mobile-overlay"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* Sidebar */}
         <Sidebar
           theme={theme}
           darkMode={darkMode}
           toggleTheme={toggleTheme}
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={(tab) => {
+            setActiveTab(tab);
+            setSidebarOpen(false);
+          }}
           useDemo={false}
           onDataSourceChange={() => {}}
           filteredCount={filtered.length}
           totalCount={rows.length}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
         />
 
         {/* Main Content */}
         <div
+          className="main-content"
           style={{
             marginLeft: 260,
             flex: 1,
             minHeight: "100vh",
             background: theme.bg,
+            transition: "margin-left 0.3s ease",
           }}
         >
           {/* Topbar */}
-          <Topbar theme={theme} activeTab={activeTab} useDemo={false} />
+          <Topbar 
+            theme={theme} 
+            activeTab={activeTab} 
+            useDemo={false}
+            onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+            sidebarOpen={sidebarOpen}
+          />
 
           {/* Error Message */}
           {error && (
@@ -95,7 +124,7 @@ export default function FormationsDashboard() {
           )}
 
           {/* Content */}
-          <div style={{ padding: "32px 40px" }}>
+          <div className="content-padding" style={{ padding: "32px 40px" }}>
             {activeTab === "dashboard" && (
               <DashboardView
                 theme={theme}
@@ -119,6 +148,32 @@ export default function FormationsDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Mobile styles */}
+      <style>{`
+        @media (max-width: 768px) {
+          .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+          }
+          .sidebar.open {
+            transform: translateX(0);
+            box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+          }
+          .main-content {
+            margin-left: 0 !important;
+          }
+          .mobile-overlay {
+            display: block !important;
+          }
+          .mobile-menu-btn {
+            display: flex !important;
+          }
+          .desktop-only {
+            display: none !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

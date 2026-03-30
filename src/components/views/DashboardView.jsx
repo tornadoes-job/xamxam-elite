@@ -29,12 +29,14 @@ export function DashboardView({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
         }}
       >
         <div>
           <h2
             style={{
-              fontSize: 24,
+              fontSize: "clamp(20px, 5vw, 24px)",
               fontWeight: 700,
               color: theme.text,
               marginBottom: 6,
@@ -60,6 +62,7 @@ export function DashboardView({
             gap: 8,
             background: theme.primary,
             border: "none",
+            flexShrink: 0,
           }}
         >
           <TrendingUp size={16} color="#fff" strokeWidth={2.5} />
@@ -75,11 +78,11 @@ export function DashboardView({
         </Card>
       </div>
 
-      {/* KPIs */}
+      {/* KPIs - Responsive Grid */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
           gap: 20,
           marginBottom: 28,
         }}
@@ -117,11 +120,11 @@ export function DashboardView({
         />
       </div>
 
-      {/* Charts Row 1 */}
+      {/* Charts Row 1 - Responsive */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "2fr 1fr",
+          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
           gap: 20,
           marginBottom: 20,
         }}
@@ -130,11 +133,11 @@ export function DashboardView({
         <ModePieChart data={modeData} theme={theme} />
       </div>
 
-      {/* Charts Row 2 */}
+      {/* Charts Row 2 - Responsive */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(2, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
           gap: 20,
         }}
       >

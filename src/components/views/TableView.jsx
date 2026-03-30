@@ -527,6 +527,7 @@ export function TableView({ data, allFormations, theme }) {
 
       {/* Filters Bar */}
       <div
+        className="filters-bar"
         style={{
           padding: "16px 24px",
           borderBottom: `1px solid ${theme.border}`,
@@ -537,7 +538,14 @@ export function TableView({ data, allFormations, theme }) {
         }}
       >
         {/* Search Input */}
-        <div style={{ position: "relative", flex: "0 0 280px" }}>
+        <div 
+          className="search-container"
+          style={{ 
+            position: "relative", 
+            flex: "0 0 280px",
+            minWidth: "200px",
+          }}
+        >
           <div
             style={{
               position: "absolute",
@@ -593,6 +601,7 @@ export function TableView({ data, allFormations, theme }) {
 
         {/* Filter Chips */}
         <div
+          className="filter-chips"
           style={{
             display: "flex",
             gap: 6,
@@ -694,9 +703,23 @@ export function TableView({ data, allFormations, theme }) {
         </div>
       </div>
 
-      {/* Table */}
-      <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+      {/* Table - Responsive with horizontal scroll on mobile */}
+      <div 
+        className="table-container"
+        style={{ 
+          overflowX: "auto",
+          WebkitOverflowScrolling: "touch",
+          paddingBottom: "8px",
+        }}
+      >
+        <table 
+          className="responsive-table"
+          style={{ 
+            width: "100%", 
+            borderCollapse: "collapse",
+            minWidth: 1100,
+          }}
+        >
           <thead>
             <tr style={{ background: theme.bg }}>
               {["#", "Candidat", "Contact", "Niveau", "Filière", "Formation", "Mode"].map(
@@ -1270,6 +1293,106 @@ export function TableView({ data, allFormations, theme }) {
           </div>
         </div>
       )}
+
+      {/* Responsive styles for table */}
+      <style>{`
+        .table-container {
+          position: relative;
+        }
+        
+        @media (max-width: 768px) {
+          .filters-bar {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          
+          .search-container {
+            width: 100% !important;
+            flex: 1 1 100% !important;
+          }
+          
+          .filter-chips {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            flex-wrap: nowrap;
+            padding-bottom: 8px;
+          }
+          
+          .filter-chips button {
+            flex-shrink: 0;
+            white-space: nowrap;
+          }
+          
+          .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 -16px;
+            padding: 0 16px;
+          }
+          
+          .table-container::before {
+            content: '';
+            position: sticky;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+            pointer-events: none;
+            z-index: 5;
+          }
+          
+          .table-container::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(21, 128, 61, 0.9);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: slideLeft 1.5s infinite;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.4);
+          }
+          
+          @keyframes slideLeft {
+            0%, 100% { 
+              opacity: 0.7;
+              transform: translateY(-50%) translateX(0);
+            }
+            50% { 
+              opacity: 1;
+              transform: translateY(-50%) translateX(-5px);
+            }
+          }
+        }
+        
+        .responsive-table {
+          font-size: 13px;
+        }
+        
+        @media (max-width: 480px) {
+          .responsive-table {
+            font-size: 11px;
+          }
+          
+          .responsive-table th,
+          .responsive-table td {
+            padding: 10px 14px !important;
+          }
+          
+          .table-container::after {
+            right: 10px;
+            padding: 8px 12px;
+            font-size: 16px;
+          }
+        }
+      `}</style>
     </Card>
   );
 }

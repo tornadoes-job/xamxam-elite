@@ -14,11 +14,14 @@ export function Sidebar({
   onDataSourceChange,
   filteredCount,
   totalCount,
+  sidebarOpen,
+  setSidebarOpen,
 }) {
   const getIcon = (iconName) => Icons[iconName];
 
   return (
     <div
+      className={`sidebar ${sidebarOpen ? 'open' : ''}`}
       style={{
         width: 260,
         background: theme.bgSidebar,
@@ -30,6 +33,37 @@ export function Sidebar({
         zIndex: 100,
       }}
     >
+      {/* Close button for mobile */}
+      <button
+        onClick={() => setSidebarOpen(false)}
+        className="sidebar-close-btn"
+        style={{
+          position: "absolute",
+          top: 12,
+          right: 12,
+          width: 32,
+          height: 32,
+          borderRadius: "50%",
+          background: theme.danger,
+          border: "none",
+          display: "none",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          zIndex: 101,
+        }}
+      >
+        <Icons.X size={16} color="#fff" strokeWidth={2.5} />
+      </button>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .sidebar-close-btn {
+            display: flex !important;
+          }
+        }
+      `}</style>
+
       {/* Logo simple et professionnel */}
       <div style={{ padding: "24px 20px" }}>
         <div

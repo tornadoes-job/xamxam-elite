@@ -1,9 +1,9 @@
-import { Calendar, Database, Bell } from "lucide-react";
+import { Calendar, Database, Bell, Menu } from "lucide-react";
 
 /**
  * Composant Topbar - Barre de navigation supérieure avec design simple et professionnel
  */
-export function Topbar({ theme, activeTab, useDemo }) {
+export function Topbar({ theme, activeTab, useDemo, onMenuClick, sidebarOpen }) {
   const titles = {
     dashboard: "Vue d'ensemble",
     table: "Liste des candidats",
@@ -21,6 +21,7 @@ export function Topbar({ theme, activeTab, useDemo }) {
 
   return (
     <div
+      className="topbar"
       style={{
         height: 70,
         borderBottom: `1px solid ${theme.border}`,
@@ -34,63 +35,87 @@ export function Topbar({ theme, activeTab, useDemo }) {
         zIndex: 90,
       }}
     >
-      <div>
-        <div
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        {/* Mobile menu button */}
+        <button
+          className="mobile-menu-btn"
+          onClick={onMenuClick}
           style={{
-            display: "flex",
+            width: 40,
+            height: 40,
+            borderRadius: 8,
+            background: theme.bgHover,
+            border: `1px solid ${theme.border}`,
+            display: "none",
             alignItems: "center",
-            gap: 10,
-            marginBottom: 4,
+            justifyContent: "center",
+            cursor: "pointer",
+            flexShrink: 0,
           }}
         >
+          <Menu size={20} color={theme.textSub} strokeWidth={2} />
+        </button>
+        
+        <div>
           <div
             style={{
-              padding: "6px 12px",
-              borderRadius: 6,
-              background: theme.primary,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              marginBottom: 4,
+              flexWrap: "wrap",
+            }}
+          >
+            <div
+              style={{
+                padding: "6px 12px",
+                borderRadius: 6,
+                background: theme.primary,
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  color: "#fff",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                }}
+              >
+                {activeTab}
+              </span>
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(18px, 4vw, 22px)",
+                fontWeight: 700,
+                color: theme.text,
+              }}
+            >
+              {titles[activeTab] || "Dashboard"}
+            </h1>
+          </div>
+          <div
+            className="desktop-only"
+            style={{
+              fontSize: 12,
+              color: theme.textMuted,
               display: "flex",
               alignItems: "center",
               gap: 6,
+              fontWeight: 500,
             }}
           >
-            <span
-              style={{
-                fontSize: 10,
-                fontWeight: 700,
-                color: "#fff",
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-              }}
-            >
-              {activeTab}
-            </span>
+            <Calendar size={12} />
+            {formatDate()}
           </div>
-          <h1
-            style={{
-              fontSize: 22,
-              fontWeight: 700,
-              color: theme.text,
-            }}
-          >
-            {titles[activeTab] || "Dashboard"}
-          </h1>
-        </div>
-        <div
-          style={{
-            fontSize: 12,
-            color: theme.textMuted,
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            fontWeight: 500,
-          }}
-        >
-          <Calendar size={12} />
-          {formatDate()}
         </div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div className="desktop-only" style={{ display: "flex", alignItems: "center", gap: 12 }}>
         {/* Badge Mode Démo */}
         {useDemo && (
           <div
@@ -196,6 +221,40 @@ export function Topbar({ theme, activeTab, useDemo }) {
           <span
             style={{
               fontSize: 14,
+              fontWeight: 700,
+              color: "#fff",
+            }}
+          >
+            AD
+          </span>
+        </div>
+      </div>
+
+      {/* Mobile right side - Avatar only */}
+      <div
+        className="mobile-only"
+        style={{
+          display: "none",
+          alignItems: "center",
+          gap: 8,
+        }}
+      >
+        <div
+          style={{
+            width: 36,
+            height: 36,
+            borderRadius: 8,
+            background: theme.gold,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 13,
               fontWeight: 700,
               color: "#fff",
             }}
